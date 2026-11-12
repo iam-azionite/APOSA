@@ -33,8 +33,7 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
 ]
 
-DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() == 'true'
-
+DEBUG = True
 CSRF_TRUSTED_ORIGINS = [
     'https://aposa.onrender.com',
 ]

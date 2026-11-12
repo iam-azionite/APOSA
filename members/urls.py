@@ -1,6 +1,6 @@
-
 from django.urls import path
 from . import views
+from . import excel_views
 
 urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
@@ -37,19 +37,66 @@ urlpatterns = [
         name='review_transfer'
     ),
 path(
-    'aposa-dashboard/',
-    views.aposa_admin_dashboard,
-    name='aposa_admin_dashboard',
+    'shepherding/auto-allocate/',
+    views.auto_allocate_students,
+    name='auto_allocate_students'
+),
+    path(
+        'aposa-dashboard/',
+        views.aposa_admin_dashboard,
+        name='aposa_admin_dashboard'
+    ),
+
+    path(
+        'shepherding/',
+        views.shepherding_management,
+        name='shepherding_management'
+    ),
+path(
+    'shepherding/report/',
+    views.shepherding_report,
+    name='shepherding_report'
 ),
 path(
-    'shepherding/',
-    views.shepherding_management,
-    name='shepherding_management'
-),
-path(
-    'my-shepherding/',
-    views.shepherd_dashboard,
-    name='shepherd_dashboard',
+    'members/import/',
+    excel_views.excel_member_import,
+    name='excel_member_import'
 ),
 
+path(
+    'members/import/template/',
+    excel_views.download_member_template,
+    name='download_member_template'
+),
+path(
+    'manage-zones/',
+    views.manage_zones,
+    name='manage_zones'
+),
+
+path(
+    'manage-user-roles/',
+    views.manage_user_roles,
+    name='manage_user_roles'
+),
+
+path(
+    'manage-member-records/',
+    views.manage_member_records,
+    name='manage_member_records'
+),
+path(
+    'admin-dashboard/',
+    views.aposa_admin_dashboard,
+    name='aposa_admin_dashboard'
+),
+
+path(
+    'import-excel/',
+    excel_views.excel_member_import,
+    name='excel_member_import'
+),
 ]
+
+
+

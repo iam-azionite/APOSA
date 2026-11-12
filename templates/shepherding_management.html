@@ -20,299 +20,894 @@
         }
 
         .container {
-            max-width: 1150px;
+            max-width: 1250px;
             margin: auto;
         }
 
-        h1, h2 {
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #006b3f;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #718078;
+            margin-bottom: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .back-button {
+            background: #e1eee7;
             color: #006b3f;
         }
 
-        .card {
-            background: white;
-            padding: 22px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        select, button {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
-            border-radius: 6px;
-            border: 1px solid #ccd6cf;
-        }
-
-        button {
+        .report-button {
             background: #006b3f;
             color: white;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
         }
 
-        button:hover {
-            background: #004d2d;
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
         }
 
-        .remove-button {
-            background: #b42318;
-            width: auto;
-            padding: 8px 12px;
-        }
-
-        .remove-button:hover {
-            background: #801b13;
-        }
-
-        .message {
-            padding: 12px;
-            background: #e4f5e9;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
-
-        .error {
-            background: #fde8e7;
-        }
-
-        .group {
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
             border-left: 5px solid #006b3f;
         }
 
-        .group-header {
+        .stat-card h3 {
+            font-size: 13px;
+            color: #718078;
+            margin: 0 0 12px;
+        }
+
+        .stat-card .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #006b3f;
+        }
+
+        .stat-card small {
+            color: #89968e;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section-title {
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            color: #006b3f;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #e2f5e9;
+            color: #176b3a;
+        }
+
+        /* ALLOCATION BUTTON */
+
+        .allocate-button {
+            background: #006b3f;
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .allocate-button:hover {
+            background: #004e2e;
+        }
+
+        .allocation-description {
+            color: #718078;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* SEARCH AND FILTER */
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border: 1px solid #dce5df;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            font-size: 14px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filters select {
+            min-width: 190px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #006b3f;
+        }
+
+        /* COURSE HEADING */
+
+        .course-heading {
+            background: #eaf4ee;
+            color: #006b3f;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin: 25px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .course-heading:first-child {
+            margin-top: 0;
+        }
+
+        /* GROUP CARDS */
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .group-card {
+            border: 1px solid #e2e9e4;
+            border-radius: 11px;
+            padding: 19px;
+            background: #fff;
+        }
+
+        .group-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
             gap: 10px;
         }
 
-        .badge {
-            background: #fff0b3;
-            padding: 7px 10px;
-            border-radius: 20px;
+        .group-top h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            color: #26352d;
+        }
+
+        .group-top p {
+            margin: 0;
+            color: #78867e;
             font-size: 13px;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .available {
+            background: #e2f5e9;
+            color: #14743c;
+        }
+
+        .full {
+            background: #ffe8e8;
+            color: #c0392b;
+        }
+
+        /* CAPACITY */
+
+        .capacity-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0 8px;
+            font-size: 13px;
+            color: #65746b;
+        }
+
+        .capacity-info strong {
+            color: #006b3f;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #edf1ee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #15965a;
+            border-radius: 20px;
+        }
+
+        /* STUDENT LIST */
+
+        .student-list {
+            margin-top: 20px;
+            border-top: 1px solid #edf1ee;
+            padding-top: 12px;
+        }
+
+        .student-list h4 {
+            font-size: 13px;
+            color: #006b3f;
+            margin-bottom: 12px;
+        }
+
+        .student-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f3f1;
+        }
+
+        .student-name {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .student-details {
+            font-size: 11px;
+            color: #849087;
+            margin-top: 4px;
+        }
+
+        .remove-form button {
+            border: none;
+            background: #fff0f0;
+            color: #c0392b;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .remove-form button:hover {
+            background: #ffdddd;
+        }
+
+        /* UNASSIGNED TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            min-width: 650px;
         }
 
         th, td {
-            padding: 12px;
-            border-bottom: 1px solid #e5e9e6;
+            padding: 14px;
             text-align: left;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 13px;
         }
 
         th {
-            background: #edf5ef;
+            color: #65746b;
+            background: #f7faf8;
         }
 
-        .empty {
-            color: #68756d;
+        td {
+            color: #35443b;
         }
 
-        @media (max-width: 650px) {
-            body {
-                padding: 12px;
+        .level-badge {
+            background: #edf4ef;
+            color: #006b3f;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+        }
+
+        /* EMPTY STATES */
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: #89968e;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .card {
+            .groups-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            body {
                 padding: 15px;
-                overflow-x: auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card .number {
+                font-size: 24px;
+            }
+
+            .header h1 {
+                font-size: 23px;
             }
         }
     </style>
 </head>
 
 <body>
+
 <div class="container">
 
-    <h1>APOSA Shepherding System</h1>
-    <p>Organize students by programme and assign eligible senior students as shepherds.</p>
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+            <h1>Shepherding Management</h1>
+            <p>Manage shepherds, sheep groups and allocations.</p>
+        </div>
+
+        <div class="header-actions">
+
+            <a href="{% url 'shepherding_report' %}"
+               class="report-button">
+                Performance Report
+            </a>
+
+            <a href="{% url 'dashboard' %}"
+               class="back-button">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
 
     {% if messages %}
         {% for message in messages %}
-            <div class="message {% if message.tags == 'error' %}error{% endif %}">
+            <div class="message">
                 {{ message }}
             </div>
         {% endfor %}
     {% endif %}
 
-    <div class="card">
-        <h2>Create a Shepherding Group</h2>
 
-        <form method="POST">
-            {% csrf_token %}
+    <!-- DASHBOARD STATISTICS -->
 
-            <input type="hidden" name="action" value="create_group">
+    <div class="stats-grid">
 
-            <label for="shepherd">Select a Shepherd</label>
+        <div class="stat-card">
+            <h3>Total Shepherds</h3>
+            <div class="number">{{ total_shepherds }}</div>
+            <small>Eligible senior members</small>
+        </div>
 
-            <select name="shepherd" id="shepherd" required>
-                <option value="">Choose a senior student</option>
+        <div class="stat-card">
+            <h3>Total Groups</h3>
+            <div class="number">{{ total_groups }}</div>
+            <small>Created shepherding groups</small>
+        </div>
 
-                {% for shepherd in shepherds %}
-                    <option value="{{ shepherd.id }}">
-                        {{ shepherd.full_name }} —
-                        {{ shepherd.course }} —
-                        {{ shepherd.get_level_display }}
-                    </option>
-                {% endfor %}
-            </select>
+        <div class="stat-card">
+            <h3>Assigned Sheep</h3>
+            <div class="number">{{ total_assigned }}</div>
+            <small>Sheep under shepherds</small>
+        </div>
 
-            <button type="submit">Create Group</button>
-        </form>
+        <div class="stat-card">
+            <h3>Unassigned Sheep</h3>
+            <div class="number">{{ total_unassigned }}</div>
+            <small>Sheep awaiting allocation</small>
+        </div>
+
     </div>
 
-    <div class="card">
-        <h2>Unassigned Students</h2>
 
-        {% if unassigned_students %}
-            <table>
+    <!-- AUTOMATIC ALLOCATION -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>Automatic Sheep Allocation</h2>
+        </div>
+
+        <p class="allocation-description">
+            Automatically assign eligible students to shepherds
+            in the same programme. Each shepherd can supervise
+            a maximum of four students.
+        </p>
+
+        <form method="POST"
+              action="{% url 'auto_allocate_students' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="allocate-button">
+                Allocate Sheep Automatically
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>Find Shepherds and Sheep</h2>
+        </div>
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="globalSearch"
+                placeholder="Search shepherds or sheep..."
+            >
+
+            <select id="courseFilter">
+                <option value="">All Programmes</option>
+            </select>
+
+        </div>
+
+
+        <!-- SHEPHERDING GROUPS -->
+
+        <div class="section-title">
+            <h2>Shepherding Groups</h2>
+            <span style="color:#718078;font-size:13px;">
+                Maximum 4 students per group
+            </span>
+        </div>
+
+        {% if groups %}
+
+            {% regroup groups by shepherd.course as course_groups %}
+
+            {% for course_group in course_groups %}
+
+                <div class="course-section">
+
+                    <div class="course-heading">
+
+                        <span>
+                            {{ course_group.grouper|default:"Programme not specified" }}
+                        </span>
+
+                        <span>
+                            {{ course_group.list|length }} group(s)
+                        </span>
+
+                    </div>
+
+                    <div class="groups-grid">
+
+                        {% for group in course_group.list %}
+
+                            {% with students=group.members.all %}
+
+                                <div class="group-card searchable-group"
+                                     data-course="{{ group.shepherd.course|lower }}"
+                                     data-search="{{ group.shepherd.full_name|lower }} {{ group.shepherd.course|lower }}">
+
+                                    <div class="group-top">
+
+                                        <div>
+                                            <h3>
+                                                {{ group.shepherd.full_name }}
+                                            </h3>
+
+                                            <p>
+                                                Shepherd ·
+                                                Level {{ group.shepherd.level }}
+                                            </p>
+
+                                            <p>
+                                                {{ group.shepherd.course }}
+                                            </p>
+                                        </div>
+
+                                        {% if students|length >= 4 %}
+
+                                            <span class="status full">
+                                                Full
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status available">
+                                                Available
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <!-- CAPACITY -->
+
+                                    <div class="capacity-info">
+
+                                        <span>Group capacity</span>
+
+                                        <strong>
+                                            {{ students|length }}/4 students
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress-track">
+
+                                        <div class="progress-bar"
+                                             style="width:{% widthratio students|length 4 100 %}%;">
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- STUDENTS -->
+
+                                    <div class="student-list">
+
+                                        <h4>Assigned Students</h4>
+
+                                        {% for student in students %}
+
+                                            <div class="student-row">
+
+                                                <div>
+                                                    <div class="student-name">
+                                                        {{ student.full_name }}
+                                                    </div>
+
+                                                    <div class="student-details">
+                                                        Level {{ student.level }}
+                                                        · {{ student.course }}
+                                                    </div>
+                                                </div>
+
+                                                <form method="POST"
+                                                      class="remove-form"
+                                                      onsubmit="return confirm('Remove this student from the group?');">
+
+                                                    {% csrf_token %}
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="remove_student">
+
+                                                    <input type="hidden"
+                                                           name="group"
+                                                           value="{{ group.id }}">
+
+                                                    <input type="hidden"
+                                                           name="student"
+                                                           value="{{ student.id }}">
+
+                                                    <button type="submit">
+                                                        Remove
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        {% empty %}
+
+                                            <p class="empty-state">
+                                                No students assigned yet.
+                                            </p>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                </div>
+
+                            {% endwith %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div id="noGroups" class="empty-state hidden">
+                No matching shepherding groups found.
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                No shepherding groups have been created yet.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- UNASSIGNED STUDENTS -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>Unassigned Sheep</h2>
+
+            <span style="color:#718078;font-size:13px;">
+                {{ total_unassigned }} awaiting allocation
+            </span>
+        </div>
+
+        <p class="allocation-description">
+            These students have not yet been assigned to a shepherd.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table id="unassignedTable">
+
                 <thead>
                     <tr>
-                        <th>Name</th>
+                        <th>Student Name</th>
                         <th>Programme</th>
                         <th>Level</th>
+                        <th>Residential Area</th>
                     </tr>
                 </thead>
 
                 <tbody>
+
                     {% for student in unassigned_students %}
-                        <tr>
-                            <td>{{ student.full_name }}</td>
-                            <td>{{ student.course }}</td>
-                            <td>{{ student.get_level_display }}</td>
+
+                        <tr class="unassigned-row"
+                            data-course="{{ student.course|lower }}">
+
+                            <td>
+                                {{ student.full_name }}
+                            </td>
+
+                            <td>
+                                {{ student.course }}
+                            </td>
+
+                            <td>
+                                <span class="level-badge">
+                                    Level {{ student.level }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ student.residential_area|default:"Not specified" }}
+                            </td>
+
                         </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                All eligible students have been assigned.
+                            </td>
+                        </tr>
+
                     {% endfor %}
+
                 </tbody>
+
             </table>
-        {% else %}
-            <p class="empty">There are no eligible unassigned students.</p>
-        {% endif %}
+
+        </div>
+
+        <div id="noStudents" class="empty-state hidden">
+            No matching unassigned students found.
+        </div>
+
     </div>
 
-    <h2>Existing Shepherding Groups</h2>
-
-    {% for group in groups %}
-        <div class="card group">
-
-            <div class="group-header">
-                <div>
-                    <h2>{{ group.shepherd.full_name }}</h2>
-                    <p>{{ group.shepherd.course }}</p>
-                    <p>{{ group.shepherd.get_level_display }}</p>
-                </div>
-
-                <span class="badge">
-                    {{ group.members.count }}/4 students
-                </span>
-            </div>
-
-            {% if group.members.all %}
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student</th>
-                            <th>Level</th>
-                            <th>Residential Area</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {% for student in group.members.all %}
-                            <tr>
-                                <td>{{ student.full_name }}</td>
-                                <td>{{ student.get_level_display }}</td>
-                                <td>{{ student.residential_area }}</td>
-
-                                <td>
-                                    <form method="POST">
-                                        {% csrf_token %}
-
-                                        <input type="hidden"
-                                               name="action"
-                                               value="remove_student">
-
-                                        <input type="hidden"
-                                               name="group"
-                                               value="{{ group.id }}">
-
-                                        <input type="hidden"
-                                               name="student"
-                                               value="{{ student.id }}">
-
-                                        <button type="submit"
-                                                class="remove-button">
-                                            Remove
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p class="empty">No students have been assigned yet.</p>
-            {% endif %}
-
-            {% if group.members.count < 4 %}
-                <form method="POST">
-                    {% csrf_token %}
-
-                    <input type="hidden"
-                           name="action"
-                           value="assign_student">
-
-                    <input type="hidden"
-                           name="group"
-                           value="{{ group.id }}">
-
-                    <label for="student-{{ group.id }}">
-                        Assign a Student
-                    </label>
-
-                    <select name="student"
-                            id="student-{{ group.id }}"
-                            required>
-
-                        <option value="">Choose an unassigned student</option>
-
-                        {% for student in unassigned_students %}
-                            {% if student.course|lower == group.shepherd.course|lower %}
-                                <option value="{{ student.id }}">
-                                    {{ student.full_name }} —
-                                    {{ student.get_level_display }}
-                                </option>
-                            {% endif %}
-                        {% endfor %}
-
-                    </select>
-
-                    <button type="submit">Assign Student</button>
-                </form>
-            {% else %}
-                <p><strong>This group has reached its four-student limit.</strong></p>
-            {% endif %}
-
-        </div>
-    {% empty %}
-        <div class="card">
-            <p class="empty">No shepherding groups have been created yet.</p>
-        </div>
-    {% endfor %}
-
 </div>
+
+
+<!-- SEARCH AND COURSE FILTER -->
+
+<script>
+    const searchInput = document.getElementById("globalSearch");
+    const courseFilter = document.getElementById("courseFilter");
+
+    const groupCards = document.querySelectorAll(".searchable-group");
+    const studentRows = document.querySelectorAll(".unassigned-row");
+    const courseSections = document.querySelectorAll(".course-section");
+
+    const noGroups = document.getElementById("noGroups");
+    const noStudents = document.getElementById("noStudents");
+
+    // Build the programme filter from available groups and students.
+    const courses = new Set();
+
+    document.querySelectorAll("[data-course]").forEach(element => {
+        const course = element.dataset.course.trim();
+
+        if (course) {
+            courses.add(course);
+        }
+    });
+
+    [...courses].sort().forEach(course => {
+        const option = document.createElement("option");
+        option.value = course;
+        option.textContent = course.charAt(0).toUpperCase() + course.slice(1);
+        courseFilter.appendChild(option);
+    });
+
+
+    function filterContent() {
+
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        const selectedCourse = courseFilter.value.toLowerCase();
+
+        let visibleGroups = 0;
+        let visibleStudents = 0;
+
+        // Filter shepherding groups.
+        groupCards.forEach(card => {
+
+            const searchText = card.dataset.search;
+            const course = card.dataset.course;
+
+            const matchesSearch = searchText.includes(searchTerm);
+            const matchesCourse = !selectedCourse || course === selectedCourse;
+
+            const visible = matchesSearch && matchesCourse;
+
+            card.classList.toggle("hidden", !visible);
+
+            if (visible) {
+                visibleGroups++;
+            }
+
+        });
+
+        // Hide course headings with no visible groups.
+        courseSections.forEach(section => {
+
+            const visibleCards = section.querySelectorAll(
+                ".searchable-group:not(.hidden)"
+            );
+
+            section.classList.toggle(
+                "hidden",
+                visibleCards.length === 0
+            );
+
+        });
+
+        // Filter unassigned students.
+        studentRows.forEach(row => {
+
+            const searchText = row.innerText.toLowerCase();
+            const course = row.dataset.course;
+
+            const matchesSearch = searchText.includes(searchTerm);
+            const matchesCourse = !selectedCourse || course === selectedCourse;
+
+            const visible = matchesSearch && matchesCourse;
+
+            row.classList.toggle("hidden", !visible);
+
+            if (visible) {
+                visibleStudents++;
+            }
+
+        });
+
+        noGroups.classList.toggle("hidden", visibleGroups > 0);
+        noStudents.classList.toggle("hidden", visibleStudents > 0);
+
+    }
+
+    searchInput.addEventListener("input", filterContent);
+    courseFilter.addEventListener("change", filterContent);
+
+</script>
+
 </body>
 </html>

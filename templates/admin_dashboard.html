@@ -33,11 +33,7 @@
         }
 
         .topbar {
-            background: linear-gradient(
-                120deg,
-                var(--dark-blue),
-                var(--blue)
-            );
+            background: linear-gradient(120deg, var(--dark-blue), var(--blue));
             color: white;
             padding: 22px 5%;
             display: flex;
@@ -99,6 +95,49 @@
 
         .welcome p {
             color: var(--muted);
+        }
+
+        /* DASHBOARD QUICK ACTIONS */
+
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .import-btn {
+            background: var(--green);
+            color: white;
+            box-shadow: 0 4px 12px rgba(21, 148, 71, 0.15);
+        }
+
+        .import-btn:hover {
+            background: #107638;
+            transform: translateY(-2px);
+        }
+
+        .members-btn {
+            background: white;
+            color: var(--blue);
+            border: 1px solid var(--border);
+        }
+
+        .members-btn:hover {
+            background: #edf1fc;
         }
 
         .stats {
@@ -293,6 +332,10 @@
             th, td {
                 padding: 13px 16px;
             }
+
+            .action-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -321,6 +364,28 @@
         <p>Here is an overview of your church membership and activities.</p>
     </section>
 
+    <!-- QUICK ACTIONS -->
+
+    <section class="quick-actions">
+
+        {% if role == 'chief_shepherd' %}
+
+            <a href="{% url 'excel_member_import' %}"
+               class="action-btn import-btn">
+                📊 Import Members from Excel
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'member_list' %}"
+           class="action-btn members-btn">
+            👥 View All Members
+        </a>
+
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+
     <section class="stats">
 
         <article class="stat-card blue-card">
@@ -348,6 +413,8 @@
         </article>
 
     </section>
+
+    <!-- RECENT MEMBERS -->
 
     <section class="section">
 
@@ -398,6 +465,8 @@
         </div>
 
     </section>
+
+    <!-- PENDING TRANSFERS -->
 
     <section class="section">
 
@@ -454,4 +523,3 @@
 
 </body>
 </html>
-

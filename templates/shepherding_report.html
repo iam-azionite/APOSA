@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shepherding Performance Report | APOSA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f4f7f5;
+            font-family: Arial, sans-serif;
+            color: #26352d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #006b3f;
+            margin: 0;
+        }
+
+        .header p {
+            color: #718078;
+        }
+
+        .back-button {
+            background: #006b3f;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #006b3f;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat-card p {
+            color: #718078;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            color: #006b3f;
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            color: #006b3f;
+            margin-top: 0;
+        }
+
+        .progress-track {
+            height: 14px;
+            background: #e8eee9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #15965a;
+            border-radius: 20px;
+        }
+
+        .percentage {
+            color: #006b3f;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .course-heading {
+            background: #eaf4ee;
+            color: #006b3f;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 25px 0 15px;
+            font-weight: bold;
+        }
+
+        .group-card {
+            border: 1px solid #e2e9e4;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .group-header h3 {
+            margin: 0 0 7px;
+        }
+
+        .group-header p {
+            color: #718078;
+            font-size: 13px;
+        }
+
+        .badge {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            height: fit-content;
+        }
+
+        .full {
+            background: #ffe8e8;
+            color: #c0392b;
+        }
+
+        .available {
+            background: #e2f5e9;
+            color: #14743c;
+        }
+
+        .group-capacity {
+            margin: 15px 0;
+            font-size: 14px;
+            color: #006b3f;
+            font-weight: bold;
+        }
+
+        .student {
+            padding: 10px 0;
+            border-top: 1px solid #edf1ee;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #89968e;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 850px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .back-button,
+            .print-button {
+                display: none;
+            }
+
+            .section,
+            .stat-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+        }
+
+        .print-button {
+            border: none;
+            background: #e1eee7;
+            color: #006b3f;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>Shepherding Performance Report</h1>
+            <p>APOSA Student Shepherding Overview</p>
+        </div>
+
+        <div>
+            <button class="print-button" onclick="window.print()">
+                Print Report
+            </button>
+
+            <a href="{% url 'shepherding_management' %}"
+               class="back-button">
+                Back to Management
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Shepherds</p>
+            <h2>{{ total_shepherds }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Groups</p>
+            <h2>{{ total_groups }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Assigned Students</p>
+            <h2>{{ total_assigned }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Unassigned Students</p>
+            <h2>{{ total_unassigned }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ALLOCATION PERFORMANCE -->
+
+    <div class="section">
+
+        <h2>Overall Allocation Performance</h2>
+
+        <div class="percentage">
+            {{ allocation_percentage }}%
+        </div>
+
+        <div class="progress-track">
+
+            <div class="progress-bar"
+                 style="width: {{ allocation_percentage }}%;">
+            </div>
+
+        </div>
+
+        <p>
+            {{ total_assigned }} out of
+            {{ total_assigned|add:total_unassigned }}
+            eligible students have been assigned.
+        </p>
+
+    </div>
+
+
+    <!-- GROUP STATUS -->
+
+    <div class="section">
+
+        <h2>Group Capacity Overview</h2>
+
+        <p>
+            Full groups:
+            <strong>{{ full_groups }}</strong>
+        </p>
+
+        <p>
+            Groups with available spaces:
+            <strong>{{ available_groups }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- GROUP REPORTS -->
+
+    <div class="section">
+
+        <h2>Shepherding Group Details</h2>
+
+        {% if group_reports %}
+
+            {% regroup group_reports by group.shepherd.course as course_groups %}
+
+            {% for course_group in course_groups %}
+
+                <div class="course-heading">
+                    {{ course_group.grouper|default:"Programme not specified" }}
+                </div>
+
+                {% for report in course_group.list %}
+
+                    <div class="group-card">
+
+                        <div class="group-header">
+
+                            <div>
+                                <h3>
+                                    {{ report.group.shepherd.full_name }}
+                                </h3>
+
+                                <p>
+                                    Level {{ report.group.shepherd.level }}
+                                    · {{ report.group.shepherd.course }}
+                                </p>
+                            </div>
+
+                            {% if report.is_full %}
+
+                                <span class="badge full">
+                                    Full
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge available">
+                                    Available
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="group-capacity">
+                            {{ report.student_count }}/4 students
+
+                            · {{ report.available_spaces }} spaces remaining
+                        </div>
+
+                        <h4>Assigned Students</h4>
+
+                        {% for student in report.students %}
+
+                            <div class="student">
+                                {{ student.full_name }}
+                                — Level {{ student.level }}
+                            </div>
+
+                        {% empty %}
+
+                            <p class="empty">
+                                No students assigned.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                No shepherding groups have been created yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

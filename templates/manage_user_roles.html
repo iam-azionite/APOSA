@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage User Roles | APOSA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f4f7f5;
+            font-family: Arial, sans-serif;
+            color: #26352d;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #718078;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #e4eee8;
+            color: #286044;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #d6e7dc;
+        }
+
+        .notice {
+            padding: 14px 17px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e1f4e8;
+            color: #21663d;
+        }
+
+        .error {
+            background: #fde8e7;
+            color: #a52c28;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #e7eee9;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            color: #286044;
+        }
+
+        .info-card p {
+            color: #718078;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            border: 1px solid #e7eee9;
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 12px;
+            background: #f1f6f2;
+            color: #557061;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf1ee;
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .username {
+            font-weight: bold;
+            color: #294c38;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .chief {
+            background: #fdf0d5;
+            color: #8b641a;
+        }
+
+        .zone-rep {
+            background: #e1f0ff;
+            color: #27618f;
+        }
+
+        .scout {
+            background: #e8f4e9;
+            color: #327447;
+        }
+
+        .shepherd {
+            background: #eee8fa;
+            color: #6946a0;
+        }
+
+        .role-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #dce5df;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 12px;
+        }
+
+        select:focus {
+            border-color: #39835b;
+        }
+
+        .zone-select {
+            max-width: 170px;
+        }
+
+        .save-btn {
+            border: none;
+            background: #286044;
+            color: white;
+            padding: 10px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .save-btn:hover {
+            background: #1c4932;
+        }
+
+        .disabled-text {
+            color: #9aa59e;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #89968e;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Manage User Roles</h1>
+            <p>Manage APOSA system access and zone responsibilities.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notice
+                {% if message.tags == 'success' %}success
+                {% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- INFORMATION -->
+
+    <div class="info-card">
+        <h3>Role Management</h3>
+
+        <p>
+            Assign responsibilities to users according to their duties.
+            Scouts register members, Zone Representatives oversee their
+            assigned zones, and the Chief Shepherd has overall access
+            to the system.
+        </p>
+    </div>
+
+
+    <!-- USER TABLE -->
+
+    <div class="table-card">
+
+        <h2>Registered System Users</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Current Role</th>
+                    <th>Assigned Zone</th>
+                    <th>Change Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for account in users %}
+
+                    <tr>
+
+                        <td>
+                            <span class="username">
+                                {{ account.username }}
+                            </span>
+
+                            {% if account == request.user %}
+                                <br>
+                                <small style="color:#8b968f;">
+                                    Your account
+                                </small>
+                            {% endif %}
+                        </td>
+
+
+                        <td>
+
+                            {% if account.profile.role == 'chief_shepherd' %}
+
+                                <span class="role-badge chief">
+                                    Chief Shepherd
+                                </span>
+
+                            {% elif account.profile.role == 'zone_rep' %}
+
+                                <span class="role-badge zone-rep">
+                                    Zone Representative
+                                </span>
+
+                            {% elif account.profile.role == 'shepherd' %}
+
+                                <span class="role-badge shepherd">
+                                    Shepherd
+                                </span>
+
+                            {% else %}
+
+                                <span class="role-badge scout">
+                                    Scout
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {% if account.profile.zone %}
+                                {{ account.profile.zone.name }}
+                            {% else %}
+                                <span class="disabled-text">
+                                    Not assigned
+                                </span>
+                            {% endif %}
+                        </td>
+
+
+                        <td>
+
+                            {% if account != request.user %}
+
+                                <form method="POST" class="role-form">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="user_id"
+                                        value="{{ account.id }}"
+                                    >
+
+                                    <select
+                                        name="role"
+                                        class="role-input"
+                                        required
+                                    >
+
+                                        {% for value, label in role_choices %}
+
+                                            <option
+                                                value="{{ value }}"
+                                                {% if account.profile.role == value %}
+                                                    selected
+                                                {% endif %}
+                                            >
+                                                {{ label }}
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+
+                                    <select
+                                        name="zone"
+                                        class="zone-select"
+                                        {% if account.profile.role != 'zone_rep' %}
+                                            disabled
+                                        {% endif %}
+                                    >
+
+                                        <option value="">
+                                            Select Zone
+                                        </option>
+
+                                        {% for zone in zones %}
+
+                                            <option
+                                                value="{{ zone.id }}"
+                                                {% if account.profile.zone_id == zone.id %}
+                                                    selected
+                                                {% endif %}
+                                            >
+                                                {{ zone.name }}
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+
+                                    <button type="submit" class="save-btn">
+                                        Save
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="disabled-text">
+                                    Protected account
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No registered users found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    document.querySelectorAll('.role-form').forEach(form => {
+
+        const roleSelect = form.querySelector('.role-input');
+        const zoneSelect = form.querySelector('.zone-select');
+
+        function updateZoneField() {
+
+            if (roleSelect.value === 'zone_rep') {
+
+                zoneSelect.disabled = false;
+                zoneSelect.required = true;
+
+            } else {
+
+                zoneSelect.disabled = true;
+                zoneSelect.required = false;
+                zoneSelect.value = '';
+
+            }
+
+        }
+
+        roleSelect.addEventListener('change', updateZoneField);
+
+        updateZoneField();
+
+    });
+
+</script>
+
+</body>
+</html>

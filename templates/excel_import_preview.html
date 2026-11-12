@@ -1,0 +1,236 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Members | APOSA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f4f7f5;
+            font-family: Arial, sans-serif;
+            color: #26352d;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #006b3f;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 150px;
+            padding: 18px;
+            background: #eef7f0;
+            border-radius: 8px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 8px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #006b3f;
+            color: white;
+        }
+
+        .valid {
+            color: #008444;
+            font-weight: bold;
+        }
+
+        .invalid {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .errors {
+            color: #c0392b;
+            font-size: 12px;
+        }
+
+        button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #006b3f;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .back {
+            padding: 13px 22px;
+            background: #eee;
+            color: #333;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Excel Import Preview</h1>
+
+    <p>Review the records below before importing them into APOSA.</p>
+
+    <div class="stats">
+
+        <div class="stat">
+            Valid Records
+            <strong>{{ valid_count }}</strong>
+        </div>
+
+        <div class="stat">
+            Records With Errors
+            <strong>{{ error_count }}</strong>
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Row</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Course</th>
+                    <th>Level</th>
+                    <th>Residential Area</th>
+                    <th>Zone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                    <tr>
+                        <td>{{ row.row_number }}</td>
+                        <td>{{ row.full_name }}</td>
+                        <td>{{ row.phone_number }}</td>
+                        <td>{{ row.course }}</td>
+                        <td>{{ row.level }}</td>
+                        <td>{{ row.residential_area }}</td>
+                        <td>{{ row.zone_name|default:"Not specified" }}</td>
+
+                        <td>
+                            {% if row.errors %}
+                                <span class="invalid">Invalid</span>
+
+                                <div class="errors">
+                                    {% for error in row.errors %}
+                                        {{ error }}<br>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <span class="valid">Valid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="8">No records found.</td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="actions">
+
+        {% if valid_count > 0 %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="confirm"
+                >
+
+                <button type="submit">
+                    Import {{ valid_count }} Valid Members
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <a href="{% url 'excel_member_import' %}" class="back">
+            Cancel and Upload Another File
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

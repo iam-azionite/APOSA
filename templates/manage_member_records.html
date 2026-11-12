@@ -1,0 +1,514 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Member Records | APOSA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243047;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            color: #101d61;
+        }
+
+        .header p {
+            color: #758096;
+            margin: 0;
+        }
+
+        .back-btn {
+            background: #172a88;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(20, 38, 80, .07);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #172a88;
+            margin-top: 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border: 1px solid #dce2ed;
+            border-radius: 8px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            font-weight: bold;
+        }
+
+        .search-btn {
+            background: #172a88;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #e8edff;
+            color: #172a88;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 7px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf2;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f4f6fc;
+            color: #172a88;
+        }
+
+        tr:hover {
+            background: #fafbff;
+        }
+
+        .edit-btn {
+            background: #e8edff;
+            color: #172a88;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .save-btn {
+            background: #159447;
+            color: white;
+            padding: 13px 22px;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #333;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #34415a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce2ed;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .form-group ul {
+            padding-left: 20px;
+            color: #b91c1c;
+        }
+
+        .form-errors {
+            color: #b91c1c;
+            font-size: 13px;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #e2f7e9;
+            color: #16733a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #758096;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            background: #e2f7e9;
+            color: #16733a;
+        }
+
+        .unconfirmed {
+            background: #fff2d5;
+            color: #976000;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 14px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+            <h1>Manage Member Records</h1>
+            <p>Review, search, edit and manage APOSA member information.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- DJANGO MESSAGES -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- SEARCH -->
+
+    <div class="card">
+
+        <h2>Search Members</h2>
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search by name, phone number or residential area..."
+            >
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+            <a href="{% url 'manage_member_records' %}" class="clear-btn">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+
+    <!-- EDIT MEMBER FORM -->
+
+    {% if editing_member %}
+
+        <div class="card">
+
+            <h2>Edit Member: {{ editing_member.full_name }}</h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="action" value="update">
+
+                <input type="hidden" name="member_id" value="{{ editing_member.id }}">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    {% for field in form %}
+
+                        <div class="form-group">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="form-errors">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <br>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'manage_member_records' %}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- MEMBER RECORDS TABLE -->
+
+    <div class="card">
+
+        <h2>Registered Members</h2>
+
+        <p>
+            Total records displayed: {{ members|length }}
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Full Name</th>
+                        <th>Phone Number</th>
+                        <th>Residential Area</th>
+                        <th>Course</th>
+                        <th>Level</th>
+                        <th>Zone</th>
+                        <th>Confirmation</th>
+                        <th>Registered By</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for member in members %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ member.full_name }}</td>
+
+                            <td>{{ member.phone_number }}</td>
+
+                            <td>{{ member.residential_area }}</td>
+
+                            <td>{{ member.course|default:"Not provided" }}</td>
+
+                            <td>{{ member.get_level_display }}</td>
+
+                            <td>
+                                {% if member.zone %}
+                                    {{ member.zone.name }}
+                                {% else %}
+                                    Not assigned
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if member.zone_confirmed %}
+
+                                    <span class="status confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status unconfirmed">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {% if member.registered_by %}
+                                    {{ member.registered_by.username }}
+                                {% else %}
+                                    Unknown
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <a
+                                        href="?edit={{ member.id }}"
+                                        class="edit-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                          onsubmit="return confirm('Are you sure you want to delete {{ member.full_name|escapejs }}? This action cannot be undone.');">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="delete">
+
+                                        <input type="hidden"
+                                               name="member_id"
+                                               value="{{ member.id }}">
+
+                                        <button type="submit"
+                                                class="delete-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="10" class="empty">
+                                No member records found.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <footer style="text-align:center; color:#758096; font-size:12px;">
+        &copy; {% now "Y" %} APOSA — Arise and Build.
+    </footer>
+
+</div>
+
+</body>
+</html>
