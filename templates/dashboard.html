@@ -93,6 +93,7 @@
 
         .nav-link {
             display: block;
+            width: 100%;
             padding: 13px 14px;
             border-radius: 9px;
             margin-bottom: 7px;
@@ -105,9 +106,21 @@
             background: rgba(255,255,255,.17);
         }
 
+        .logout-form {
+            margin: 25px 0 0;
+        }
+
         .logout {
-            margin-top: 25px;
             background: var(--red);
+            color: white;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .logout:hover {
+            background: #bd151c;
         }
 
         /* MAIN CONTENT */
@@ -494,9 +507,15 @@
 
     {% endif %}
 
-    <a class="nav-link logout" href="{% url 'logout' %}">
-        ↪ Logout
-    </a>
+    <!-- CORRECTED LOGOUT BUTTON -->
+
+    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+
+        <button type="submit" class="nav-link logout">
+            ↪ Logout
+        </button>
+    </form>
 
 </aside>
 
@@ -504,8 +523,6 @@
 <!-- MAIN CONTENT -->
 
 <main class="main">
-
-    <!-- HEADER -->
 
     <header class="topbar">
 
@@ -665,8 +682,6 @@
 
         <div class="action-grid">
 
-            <!-- AVAILABLE TO ALL USERS -->
-
             <a class="action-card" href="{% url 'member_list' %}">
 
                 <div class="action-icon">👥</div>
@@ -691,8 +706,6 @@
 
             </a>
 
-
-            <!-- CHIEF SHEPHERD ACTIONS -->
 
             {% if role == 'chief_shepherd' %}
 
@@ -769,8 +782,6 @@
                 </a>
 
 
-            <!-- ZONE REPRESENTATIVE ACTIONS -->
-
             {% elif role == 'zone_rep' %}
 
                 <a class="action-card" href="{% url 'transfer_requests' %}">
@@ -785,8 +796,6 @@
 
                 </a>
 
-
-            <!-- SHEPHERD ACTIONS -->
 
             {% elif role == 'shepherd' %}
 

@@ -41,7 +41,6 @@
             grid-template-columns: 1.05fr 1fr;
         }
 
-        /* ---------- Brand side ---------- */
         .brand {
             position: relative;
             background: var(--blue-deep);
@@ -103,6 +102,7 @@
             width: 160px;
             margin-top: 36px;
         }
+
         .stripe span { flex: 1; }
         .stripe .r { background: var(--red); }
         .stripe .g { background: var(--green); }
@@ -113,7 +113,6 @@
             color: #8f9bcc;
         }
 
-        /* ---------- Form side ---------- */
         .panel {
             display: flex;
             align-items: center;
@@ -146,8 +145,7 @@
 
         .messages { margin-bottom: 20px; }
 
-        .message,
-        .error-box {
+        .message, .error-box {
             padding: 12px 14px;
             font-size: 14px;
             line-height: 1.45;
@@ -194,7 +192,6 @@
         }
 
         .field input::placeholder { color: #98a2ba; }
-
         .field input:hover { border-color: #aeb8d1; }
 
         .field input:focus {
@@ -221,13 +218,6 @@
         }
 
         .toggle:hover { background: var(--wash); }
-
-        .toggle:focus-visible,
-        .submit:focus-visible,
-        .bottom a:focus-visible {
-            outline: 3px solid var(--blue);
-            outline-offset: 2px;
-        }
 
         .submit {
             width: 100%;
@@ -268,7 +258,6 @@
 
         .bottom a:hover { text-decoration: underline; }
 
-        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
             .page { grid-template-columns: 1fr; }
             .brand { display: none; }
@@ -298,7 +287,6 @@
 
 <div class="page">
 
-    <!-- Brand side -->
     <aside class="brand">
         <div class="logo-wrap">
             <img src="{% static 'images/Main.jpeg' %}" alt="APOSA logo" class="logo">
@@ -307,15 +295,17 @@
         <div class="brand-main">
             <h2>Arise And Build.</h2>
             <p>Your APOSA member inventory, in one place.</p>
+
             <div class="stripe" aria-hidden="true">
-                <span class="r"></span><span class="g"></span><span class="b"></span>
+                <span class="r"></span>
+                <span class="g"></span>
+                <span class="b"></span>
             </div>
         </div>
 
         <div class="brand-foot">&copy; {% now "Y" %} APOSA</div>
     </aside>
 
-    <!-- Form side -->
     <main class="panel">
         <div class="card">
 
@@ -332,12 +322,6 @@
                 </div>
             {% endif %}
 
-            {% if form.errors %}
-                <div class="error-box">
-                    Your username, email or password is incorrect. Check them and try again.
-                </div>
-            {% endif %}
-
             {% if error %}
                 <div class="error-box">{{ error }}</div>
             {% endif %}
@@ -346,12 +330,13 @@
                 {% csrf_token %}
 
                 <div class="field">
-                    <label for="username">Username</label>
+                    <label for="username">Username or Email Address</label>
+
                     <input
                         type="text"
                         id="username"
                         name="username"
-                        placeholder="Enter your username"
+                        placeholder="Enter username or email"
                         autocomplete="username"
                         value="{{ request.POST.username|default:'' }}"
                         required
@@ -359,20 +344,8 @@
                 </div>
 
                 <div class="field">
-                    <label for="email">Email address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="you@example.com"
-                        autocomplete="email"
-                        value="{{ request.POST.email|default:'' }}"
-                        required
-                    >
-                </div>
-
-                <div class="field">
                     <label for="password">Password</label>
+
                     <div class="input-wrap">
                         <input
                             type="password"
@@ -382,7 +355,14 @@
                             autocomplete="current-password"
                             required
                         >
-                        <button type="button" class="toggle" id="togglePassword" aria-controls="password" aria-pressed="false">Show</button>
+
+                        <button
+                            type="button"
+                            class="toggle"
+                            id="togglePassword"
+                            aria-controls="password"
+                            aria-pressed="false"
+                        >Show</button>
                     </div>
                 </div>
 
@@ -403,8 +383,10 @@
     (function () {
         var btn = document.getElementById("togglePassword");
         var input = document.getElementById("password");
+
         btn.addEventListener("click", function () {
             var show = input.type === "password";
+
             input.type = show ? "text" : "password";
             btn.textContent = show ? "Hide" : "Show";
             btn.setAttribute("aria-pressed", show ? "true" : "false");

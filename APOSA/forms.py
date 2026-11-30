@@ -34,15 +34,18 @@ class CustomUserCreationForm(forms.ModelForm):
             }),
         }
 
-    def clean_password1(self):
-        password = self.cleaned_data.get('password1')
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
 
-        if password and len(password) < 8:
+        if not email:
+            raise forms.ValidationError("Email address is required.")
+
+        if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(
-                "Password must contain at least 8 characters."
+                "An account with this email already exists."
             )
 
-        return password
+        return email
 
     def clean(self):
         cleaned_data = super().clean()
@@ -61,6 +64,7 @@ class CustomUserCreationForm(forms.ModelForm):
     def save(self, commit=True):
         user = super().save(commit=False)
 
+        user.email = self.cleaned_data['email']
         user.set_password(self.cleaned_data['password1'])
 
         if commit:

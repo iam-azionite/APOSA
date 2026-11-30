@@ -1,21 +1,40 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render, redirect
+from django.db import transaction
+from django.contrib import messages
 from .forms import CustomUserCreationForm
 from members.models import UserProfile
-from django.contrib.auth import authenticate, login, logout
+
 
 def signup(request):
+
     if request.method == 'POST':
+
         form = CustomUserCreationForm(request.POST)
 
         if form.is_valid():
-            user = form.save()
 
-            UserProfile.objects.create(
-                user=user,
-                role='scout'
-            )
+            try:
+                with transaction.atomic():
 
-            return redirect('login')
+                    user = form.save()
+
+                    UserProfile.objects.get_or_create(
+                        user=user,
+                        defaults={'role': 'scout'}
+                    )
+
+                messages.success(
+                    request,
+                    'Your account was created successfully. You can now log in.'
+                )
+
+                return redirect('login')
+
+            except Exception:
+                messages.error(
+                    request,
+                    'We could not create your account. Please try again.'
+                )
 
     else:
         form = CustomUserCreationForm()
