@@ -313,19 +313,10 @@
             background: #fafbff;
         }
 
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            background: #e2f7e9;
-            color: #16733a;
-        }
-
-        .status.pending {
-            background: #fff2d5;
-            color: #976000;
+        .empty {
+            color: var(--muted);
+            padding: 25px;
+            text-align: center;
         }
 
         /* CHART */
@@ -341,12 +332,6 @@
         .chart-container {
             position: relative;
             height: 300px;
-        }
-
-        .empty {
-            color: var(--muted);
-            padding: 25px;
-            text-align: center;
         }
 
         /* DJANGO MESSAGES */
@@ -432,7 +417,6 @@
                 padding: 16px;
             }
         }
-
     </style>
 </head>
 
@@ -443,93 +427,72 @@
 <aside class="sidebar">
 
     <div class="brand">
-
         <img src="{% static 'images/Main.jpeg' %}"
              alt="APOSA Arise and Build">
 
         <h2>APOSA</h2>
-
         <p>Arise and Build · Member Inventory</p>
-
     </div>
 
-
     <p class="nav-title">Main Menu</p>
-
 
     <a class="nav-link active" href="{% url 'dashboard' %}">
         🏠 Dashboard
     </a>
 
-
     <a class="nav-link" href="{% url 'member_list' %}">
         👥 Members
     </a>
-
 
     <a class="nav-link" href="{% url 'register_member' %}">
         ➕ Register Member
     </a>
 
-
     {% if role == 'chief_shepherd' %}
 
         <p class="nav-title">Administration</p>
 
-
         <a class="nav-link" href="{% url 'transfer_requests' %}">
             🔄 Change Location
         </a>
-
 
         <a class="nav-link" href="{% url 'manage_zones' %}">
             📍 Manage Zones
         </a>
 
-
         <a class="nav-link" href="{% url 'manage_user_roles' %}">
             🛡️ Manage User Roles
         </a>
-
 
         <a class="nav-link" href="{% url 'manage_member_records' %}">
             📋 Manage Member Records
         </a>
 
-
-        <!-- EXCEL IMPORT NOW IN SIDEBAR -->
-
         <a class="nav-link" href="{% url 'excel_member_import' %}">
             📊 Import Members from Excel
         </a>
-
 
         <a class="nav-link" href="{% url 'shepherding_management' %}">
             🤝 Shepherding Groups
         </a>
 
-
     {% elif role == 'zone_rep' %}
 
         <p class="nav-title">Zone Management</p>
-
 
         <a class="nav-link" href="{% url 'transfer_requests' %}">
             🔄 Change Location
         </a>
 
-
     {% elif role == 'shepherd' %}
 
         <p class="nav-title">Shepherding</p>
-
 
         <a class="nav-link" href="{% url 'shepherd_dashboard' %}">
             🤝 My Shepherding Group
         </a>
 
     {% endif %}
-
 
     <a class="nav-link logout" href="{% url 'logout' %}">
         ↪ Logout
@@ -542,22 +505,18 @@
 
 <main class="main">
 
-
-    <!-- TOP HEADER -->
+    <!-- HEADER -->
 
     <header class="topbar">
 
         <div>
-
             <h1>Dashboard</h1>
 
             <p>
                 Welcome back, {{ request.user.username }}.
                 Here's your APOSA overview.
             </p>
-
         </div>
-
 
         <span class="role-badge">
 
@@ -582,7 +541,6 @@
     <!-- DJANGO MESSAGES -->
 
     {% if messages %}
-
         {% for message in messages %}
 
             <div class="message
@@ -596,20 +554,51 @@
             </div>
 
         {% endfor %}
-
     {% endif %}
 
 
-    <!-- WELCOME SECTION -->
+    <!-- ROLE-SPECIFIC WELCOME SECTION -->
 
     <section class="welcome">
 
-        <h2>Welcome to APOSA — Arise and Build</h2>
+        {% if role == 'chief_shepherd' %}
 
-        <p>
-            Manage members, organize residential zones, and keep the
-            fellowship's member inventory accurate and up to date.
-        </p>
+            <h2>Welcome, Chief Shepherd</h2>
+
+            <p>
+                Oversee APOSA membership, manage residential zones,
+                supervise shepherding groups and maintain the
+                fellowship's member inventory.
+            </p>
+
+        {% elif role == 'zone_rep' %}
+
+            <h2>Welcome, Zone Representative</h2>
+
+            <p>
+                Manage your assigned residential zone, monitor its
+                members and help keep member records accurate.
+            </p>
+
+        {% elif role == 'shepherd' %}
+
+            <h2>Welcome, Shepherd</h2>
+
+            <p>
+                Follow up on the students assigned to your care
+                and support their growth in the fellowship.
+            </p>
+
+        {% else %}
+
+            <h2>Scout Workspace</h2>
+
+            <p>
+                Register members you discover and keep track of
+                the records you have submitted to APOSA.
+            </p>
+
+        {% endif %}
 
     </section>
 
@@ -619,45 +608,28 @@
     <section class="stats">
 
         <div class="stat-card">
-
             <p>Total Members</p>
-
             <h3>{{ total_members|default:0 }}</h3>
-
         </div>
-
 
         <div class="stat-card green">
-
             <p>Confirmed Members</p>
-
             <h3>{{ confirmed_members|default:0 }}</h3>
-
         </div>
-
 
         <div class="stat-card red">
-
             <p>Unconfirmed Members</p>
-
             <h3>{{ unconfirmed_members|default:0 }}</h3>
-
         </div>
-
 
         <div class="stat-card orange">
-
             <p>Unassigned Members</p>
-
             <h3>{{ unassigned_members|default:0 }}</h3>
-
         </div>
-
 
         {% if role == 'chief_shepherd' or role == 'zone_rep' %}
 
             <div class="stat-card">
-
                 <p>
                     {% if role == 'chief_shepherd' %}
                         Total Zones
@@ -667,20 +639,15 @@
                 </p>
 
                 <h3>{{ total_zones|default:0 }}</h3>
-
             </div>
 
         {% endif %}
 
-
         {% if role == 'chief_shepherd' %}
 
             <div class="stat-card orange">
-
                 <p>Pending Change of Location</p>
-
                 <h3>{{ pending_transfers|default:0 }}</h3>
-
             </div>
 
         {% endif %}
@@ -693,14 +660,10 @@
     <section class="section">
 
         <div class="section-heading">
-
             <h2>Quick Actions</h2>
-
         </div>
 
-
         <div class="action-grid">
-
 
             <!-- AVAILABLE TO ALL USERS -->
 
@@ -716,7 +679,6 @@
 
             </a>
 
-
             <a class="action-card" href="{% url 'register_member' %}">
 
                 <div class="action-icon">➕</div>
@@ -730,13 +692,11 @@
             </a>
 
 
-            <!-- CHIEF SHEPHERD ONLY -->
+            <!-- CHIEF SHEPHERD ACTIONS -->
 
             {% if role == 'chief_shepherd' %}
 
-
-                <a class="action-card"
-                   href="{% url 'transfer_requests' %}">
+                <a class="action-card" href="{% url 'transfer_requests' %}">
 
                     <div class="action-icon">🔄</div>
 
@@ -748,9 +708,7 @@
 
                 </a>
 
-
-                <a class="action-card"
-                   href="{% url 'manage_zones' %}">
+                <a class="action-card" href="{% url 'manage_zones' %}">
 
                     <div class="action-icon">📍</div>
 
@@ -762,9 +720,7 @@
 
                 </a>
 
-
-                <a class="action-card"
-                   href="{% url 'manage_user_roles' %}">
+                <a class="action-card" href="{% url 'manage_user_roles' %}">
 
                     <div class="action-icon">🛡️</div>
 
@@ -776,9 +732,7 @@
 
                 </a>
 
-
-                <a class="action-card"
-                   href="{% url 'manage_member_records' %}">
+                <a class="action-card" href="{% url 'manage_member_records' %}">
 
                     <div class="action-icon">📋</div>
 
@@ -790,9 +744,19 @@
 
                 </a>
 
+                <a class="action-card" href="{% url 'excel_member_import' %}">
 
-                <a class="action-card"
-                   href="{% url 'shepherding_management' %}">
+                    <div class="action-icon">📊</div>
+
+                    <h3>Import Members from Excel</h3>
+
+                    <p>
+                        Upload an Excel spreadsheet to register multiple members.
+                    </p>
+
+                </a>
+
+                <a class="action-card" href="{% url 'shepherding_management' %}">
 
                     <div class="action-icon">🤝</div>
 
@@ -805,11 +769,11 @@
                 </a>
 
 
+            <!-- ZONE REPRESENTATIVE ACTIONS -->
+
             {% elif role == 'zone_rep' %}
 
-
-                <a class="action-card"
-                   href="{% url 'transfer_requests' %}">
+                <a class="action-card" href="{% url 'transfer_requests' %}">
 
                     <div class="action-icon">🔄</div>
 
@@ -822,11 +786,11 @@
                 </a>
 
 
+            <!-- SHEPHERD ACTIONS -->
+
             {% elif role == 'shepherd' %}
 
-
-                <a class="action-card"
-                   href="{% url 'shepherd_dashboard' %}">
+                <a class="action-card" href="{% url 'shepherd_dashboard' %}">
 
                     <div class="action-icon">🤝</div>
 
@@ -837,7 +801,6 @@
                     </p>
 
                 </a>
-
 
             {% endif %}
 
@@ -853,26 +816,20 @@
         <section class="section">
 
             <div class="section-heading">
-
                 <h2>Zone Overview</h2>
-
             </div>
-
 
             <div class="table-wrapper">
 
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>Zone</th>
                             <th>Representative</th>
                             <th>Members</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
@@ -883,17 +840,11 @@
                                 <td>{{ item.zone.name }}</td>
 
                                 <td>
-
                                     {% if item.zone.representative %}
-
                                         {{ item.zone.representative.username }}
-
                                     {% else %}
-
                                         Not assigned
-
                                     {% endif %}
-
                                 </td>
 
                                 <td>{{ item.member_count }}</td>
@@ -903,13 +854,9 @@
                         {% empty %}
 
                             <tr>
-
                                 <td colspan="3" class="empty">
-
                                     No zones have been created yet.
-
                                 </td>
-
                             </tr>
 
                         {% endfor %}
@@ -928,18 +875,13 @@
         <section class="section">
 
             <div class="section-heading">
-
                 <h2>Membership by Zone</h2>
-
             </div>
-
 
             <div class="chart-card">
 
                 <div class="chart-container">
-
                     <canvas id="zoneChart"></canvas>
-
                 </div>
 
                 <p id="chartEmpty" class="empty" hidden>
@@ -950,11 +892,8 @@
 
         </section>
 
-
         {{ zone_labels|json_script:"zone-labels-data" }}
-
         {{ zone_member_counts|json_script:"zone-counts-data" }}
-
 
         <script>
 
@@ -966,7 +905,6 @@
                 document.getElementById('zone-counts-data').textContent
             );
 
-
             if (labels.length > 0) {
 
                 new Chart(document.getElementById('zoneChart'), {
@@ -974,41 +912,28 @@
                     type: 'bar',
 
                     data: {
-
                         labels: labels,
 
                         datasets: [{
-
                             label: 'Number of Members',
-
                             data: counts,
-
                             backgroundColor: '#172a88',
-
                             borderRadius: 7
-
                         }]
-
                     },
 
                     options: {
 
                         responsive: true,
-
                         maintainAspectRatio: false,
 
                         scales: {
-
                             y: {
-
                                 beginAtZero: true,
-
                                 ticks: {
                                     precision: 0
                                 }
-
                             }
-
                         }
 
                     }
@@ -1018,7 +943,6 @@
             } else {
 
                 document.getElementById('zoneChart').hidden = true;
-
                 document.getElementById('chartEmpty').hidden = false;
 
             }
@@ -1026,57 +950,43 @@
         </script>
 
 
+    <!-- ZONE REPRESENTATIVE VIEW -->
+
     {% elif role == 'zone_rep' %}
-
-
-        <!-- ZONE REPRESENTATIVE VIEW -->
 
         <section class="section">
 
             <div class="section-heading">
-
                 <h2>Your Zone</h2>
-
             </div>
-
 
             <div class="table-wrapper">
 
                 <table>
 
                     <thead>
-
                         <tr>
                             <th>Zone</th>
                             <th>Members</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
                         {% for item in zone_data %}
 
                             <tr>
-
                                 <td>{{ item.zone.name }}</td>
-
                                 <td>{{ item.member_count }}</td>
-
                             </tr>
 
                         {% empty %}
 
                             <tr>
-
                                 <td colspan="2" class="empty">
-
                                     No zone has been assigned to your account yet.
                                     Please contact the Chief Shepherd.
-
                                 </td>
-
                             </tr>
 
                         {% endfor %}
@@ -1090,1187 +1000,65 @@
         </section>
 
 
-    {% elif role == 'shepherd' %}
-
-
-        <!-- SHEPHERD VIEW -->
-
-        <section class="welcome">
-
-            <h2>Welcome, Shepherd</h2>
-
-            <p>
-                Open My Shepherding Group to view your assigned students
-                and their available member information.
-            </p>
-
-        </section>
-
-
-    {% else %}
-
-
-        <!-- SCOUT VIEW -->
-
-        <section class="welcome">
-
-            <h2>Scout Workspace</h2>
-
-            <p>
-                Register members you discover and keep track of the
-                records you have submitted.
-            </p>
-
-        </section>
-
-
-    {% endif %}
-
-
-    <footer>
-
-        &copy; {% now "Y" %} APOSA — Arise and Build.
-        Member Management System.
-
-    </footer>
-
-</main>
-
-</body>
-</html>.{% load static %}
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>APOSA | Dashboard</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-        :root {
-            --blue: #172a88;
-            --blue-dark: #101d61;
-            --red: #e31b23;
-            --green: #159447;
-            --light: #f4f7fb;
-            --white: #ffffff;
-            --text: #243047;
-            --muted: #758096;
-            --border: #e5eaf2;
-            --shadow: 0 8px 28px rgba(20, 38, 80, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--light);
-            color: var(--text);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button, input, select {
-            font: inherit;
-        }
-
-        /* SIDEBAR */
-
-        .sidebar {
-            position: fixed;
-            inset: 0 auto 0 0;
-            width: 250px;
-            background: linear-gradient(180deg, var(--blue), var(--blue-dark));
-            color: white;
-            padding: 25px 18px;
-            overflow-y: auto;
-            z-index: 10;
-        }
-
-        .brand {
-            text-align: center;
-            padding-bottom: 25px;
-            border-bottom: 1px solid rgba(255,255,255,.18);
-        }
-
-        .brand img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            background: white;
-            border-radius: 15px;
-            padding: 5px;
-        }
-
-        .brand h2 {
-            margin: 12px 0 5px;
-            font-size: 23px;
-        }
-
-        .brand p {
-            margin: 0;
-            font-size: 12px;
-            color: #dbe5ff;
-        }
-
-        .nav-title {
-            margin: 25px 10px 12px;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #b9c8ff;
-        }
-
-        .nav-link {
-            display: block;
-            padding: 13px 14px;
-            border-radius: 9px;
-            margin-bottom: 7px;
-            font-size: 14px;
-            transition: .2s;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            background: rgba(255,255,255,.17);
-        }
-
-        .logout {
-            margin-top: 25px;
-            background: var(--red);
-        }
-
-        /* MAIN CONTENT */
-
-        .main {
-            margin-left: 250px;
-            padding: 30px;
-            min-height: 100vh;
-        }
-
-        .topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-
-        .topbar h1 {
-            margin: 0 0 7px;
-            font-size: 28px;
-            color: var(--blue-dark);
-        }
-
-        .topbar p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .role-badge {
-            display: inline-block;
-            background: #e8edff;
-            color: var(--blue);
-            padding: 10px 15px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        /* WELCOME SECTION */
-
-        .welcome {
-            background: linear-gradient(120deg, var(--blue), #344fc5);
-            color: white;
-            padding: 27px;
-            border-radius: 18px;
-            margin-bottom: 25px;
-            box-shadow: var(--shadow);
-        }
-
-        .welcome h2 {
-            margin: 0 0 10px;
-            font-size: 24px;
-        }
-
-        .welcome p {
-            margin: 0;
-            line-height: 1.7;
-            color: #e0e7ff;
-        }
-
-        /* STATISTICS */
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            border-top: 4px solid var(--blue);
-            overflow-wrap: anywhere;
-        }
-
-        .stat-card.red {
-            border-top-color: var(--red);
-        }
-
-        .stat-card.green {
-            border-top-color: var(--green);
-        }
-
-        .stat-card.orange {
-            border-top-color: #f0a51b;
-        }
-
-        .stat-card p {
-            margin: 0 0 12px;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .stat-card h3 {
-            margin: 0;
-            font-size: 30px;
-            color: var(--blue-dark);
-        }
-
-        /* SECTIONS */
-
-        .section {
-            margin-bottom: 30px;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 17px;
-        }
-
-        .section-heading h2 {
-            margin: 0;
-            font-size: 21px;
-            color: var(--blue-dark);
-        }
-
-        /* QUICK ACTIONS */
-
-        .action-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .action-card {
-            display: block;
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .action-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(20, 38, 80, .13);
-        }
-
-        .action-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            background: #e8edff;
-            color: var(--blue);
-            border-radius: 12px;
-            font-size: 22px;
-            margin-bottom: 16px;
-        }
-
-        .action-card h3 {
-            margin: 0 0 9px;
-            font-size: 16px;
-        }
-
-        .action-card p {
-            margin: 0;
-            font-size: 13px;
-            line-height: 1.6;
-            color: var(--muted);
-        }
-
-        /* TABLES */
-
-        .table-wrapper {
-            overflow-x: auto;
-            background: white;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 500px;
-        }
-
-        th, td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        th {
-            color: var(--blue-dark);
-            background: #f8faff;
-        }
-
-        tbody tr:hover {
-            background: #fafbff;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            background: #e2f7e9;
-            color: #16733a;
-        }
-
-        .status.pending {
-            background: #fff2d5;
-            color: #976000;
-        }
-
-        /* CHART */
-
-        .chart-card {
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            margin-bottom: 25px;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 300px;
-        }
-
-        .empty {
-            color: var(--muted);
-            padding: 25px;
-            text-align: center;
-        }
-
-        /* DJANGO MESSAGES */
-
-        .message {
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        .message.success {
-            background: #e2f7e9;
-            color: #16733a;
-        }
-
-        .message.error {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-
-        .message.warning {
-            background: #fff2d5;
-            color: #976000;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            padding: 20px 0;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 1100px) {
-            .stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .action-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 760px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                padding: 18px;
-            }
-
-            .brand img {
-                width: 75px;
-                height: 75px;
-            }
-
-            .nav-title {
-                margin-top: 18px;
-            }
-
-            .main {
-                margin-left: 0;
-                padding: 18px;
-            }
-
-            .topbar h1 {
-                font-size: 24px;
-            }
-
-            .welcome h2 {
-                font-size: 20px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .stats,
-            .action-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .chart-card {
-                padding: 16px;
-            }
-        }
-
-    </style>
-</head>
-
-<body>
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar">
-
-    <div class="brand">
-
-        <img src="{% static 'images/Main.jpeg' %}"
-             alt="APOSA Arise and Build">
-
-        <h2>APOSA</h2>
-
-        <p>Arise and Build · Member Inventory</p>
-
-    </div>
-
-
-    <p class="nav-title">Main Menu</p>
-
-
-    <a class="nav-link active" href="{% url 'dashboard' %}">
-        🏠 Dashboard
-    </a>
-
-
-    <a class="nav-link" href="{% url 'member_list' %}">
-        👥 Members
-    </a>
-
-
-    <a class="nav-link" href="{% url 'register_member' %}">
-        ➕ Register Member
-    </a>
-
-
-    {% if role == 'chief_shepherd' %}
-
-        <p class="nav-title">Administration</p>
-
-
-        <a class="nav-link" href="{% url 'transfer_requests' %}">
-            🔄 Change Location
-        </a>
-
-
-        <a class="nav-link" href="{% url 'manage_zones' %}">
-            📍 Manage Zones
-        </a>
-
-
-        <a class="nav-link" href="{% url 'manage_user_roles' %}">
-            🛡️ Manage User Roles
-        </a>
-
-
-        <a class="nav-link" href="{% url 'manage_member_records' %}">
-            📋 Manage Member Records
-        </a>
-
-
-        <!-- EXCEL IMPORT NOW IN SIDEBAR -->
-
-        <a class="nav-link" href="{% url 'excel_member_import' %}">
-            📊 Import Members from Excel
-        </a>
-
-
-        <a class="nav-link" href="{% url 'shepherding_management' %}">
-            🤝 Shepherding Groups
-        </a>
-
-
-    {% elif role == 'zone_rep' %}
-
-        <p class="nav-title">Zone Management</p>
-
-
-        <a class="nav-link" href="{% url 'transfer_requests' %}">
-            🔄 Change Location
-        </a>
-
+    <!-- SHEPHERD VIEW -->
 
     {% elif role == 'shepherd' %}
 
-        <p class="nav-title">Shepherding</p>
+        <section class="section">
 
-
-        <a class="nav-link" href="{% url 'shepherd_dashboard' %}">
-            🤝 My Shepherding Group
-        </a>
-
-    {% endif %}
-
-
-    <a class="nav-link logout" href="{% url 'logout' %}">
-        ↪ Logout
-    </a>
-
-</aside>
-
-
-<!-- MAIN CONTENT -->
-
-<main class="main">
-
-
-    <!-- TOP HEADER -->
-
-    <header class="topbar">
-
-        <div>
-
-            <h1>Dashboard</h1>
-
-            <p>
-                Welcome back, {{ request.user.username }}.
-                Here's your APOSA overview.
-            </p>
-
-        </div>
-
-
-        <span class="role-badge">
-
-            {% if role == 'chief_shepherd' %}
-                Chief Shepherd
-
-            {% elif role == 'zone_rep' %}
-                Zone Representative
-
-            {% elif role == 'shepherd' %}
-                Shepherd
-
-            {% else %}
-                Scout
-            {% endif %}
-
-        </span>
-
-    </header>
-
-
-    <!-- DJANGO MESSAGES -->
-
-    {% if messages %}
-
-        {% for message in messages %}
-
-            <div class="message
-                {% if message.tags == 'success' %}success
-                {% elif message.tags == 'error' %}error
-                {% elif message.tags == 'warning' %}warning
-                {% endif %}">
-
-                {{ message }}
-
+            <div class="section-heading">
+                <h2>My Shepherding</h2>
             </div>
 
-        {% endfor %}
+            <a class="action-card" href="{% url 'shepherd_dashboard' %}">
 
-    {% endif %}
+                <div class="action-icon">🤝</div>
 
-
-    <!-- WELCOME SECTION -->
-
-    <section class="welcome">
-
-        <h2>Welcome to APOSA — Arise and Build</h2>
-
-        <p>
-            Manage members, organize residential zones, and keep the
-            fellowship's member inventory accurate and up to date.
-        </p>
-
-    </section>
-
-
-    <!-- DASHBOARD STATISTICS -->
-
-    <section class="stats">
-
-        <div class="stat-card">
-
-            <p>Total Members</p>
-
-            <h3>{{ total_members|default:0 }}</h3>
-
-        </div>
-
-
-        <div class="stat-card green">
-
-            <p>Confirmed Members</p>
-
-            <h3>{{ confirmed_members|default:0 }}</h3>
-
-        </div>
-
-
-        <div class="stat-card red">
-
-            <p>Unconfirmed Members</p>
-
-            <h3>{{ unconfirmed_members|default:0 }}</h3>
-
-        </div>
-
-
-        <div class="stat-card orange">
-
-            <p>Unassigned Members</p>
-
-            <h3>{{ unassigned_members|default:0 }}</h3>
-
-        </div>
-
-
-        {% if role == 'chief_shepherd' or role == 'zone_rep' %}
-
-            <div class="stat-card">
+                <h3>Open My Shepherding Group</h3>
 
                 <p>
-                    {% if role == 'chief_shepherd' %}
-                        Total Zones
-                    {% else %}
-                        Your Zone
-                    {% endif %}
-                </p>
-
-                <h3>{{ total_zones|default:0 }}</h3>
-
-            </div>
-
-        {% endif %}
-
-
-        {% if role == 'chief_shepherd' %}
-
-            <div class="stat-card orange">
-
-                <p>Pending Change of Location</p>
-
-                <h3>{{ pending_transfers|default:0 }}</h3>
-
-            </div>
-
-        {% endif %}
-
-    </section>
-
-
-    <!-- QUICK ACTIONS -->
-
-    <section class="section">
-
-        <div class="section-heading">
-
-            <h2>Quick Actions</h2>
-
-        </div>
-
-
-        <div class="action-grid">
-
-
-            <!-- AVAILABLE TO ALL USERS -->
-
-            <a class="action-card" href="{% url 'member_list' %}">
-
-                <div class="action-icon">👥</div>
-
-                <h3>View Members</h3>
-
-                <p>
-                    Browse and search the members you are permitted to view.
+                    View your assigned students and their available
+                    member information.
                 </p>
 
             </a>
 
-
-            <a class="action-card" href="{% url 'register_member' %}">
-
-                <div class="action-icon">➕</div>
-
-                <h3>Register a Member</h3>
-
-                <p>
-                    Add a newly discovered member to the APOSA inventory.
-                </p>
-
-            </a>
-
-
-            <!-- CHIEF SHEPHERD ONLY -->
-
-            {% if role == 'chief_shepherd' %}
-
-
-                <a class="action-card"
-                   href="{% url 'transfer_requests' %}">
-
-                    <div class="action-icon">🔄</div>
-
-                    <h3>Change Location</h3>
-
-                    <p>
-                        Review and approve or reject member transfer requests.
-                    </p>
-
-                </a>
-
-
-                <a class="action-card"
-                   href="{% url 'manage_zones' %}">
-
-                    <div class="action-icon">📍</div>
-
-                    <h3>Manage Zones</h3>
-
-                    <p>
-                        Create residential zones and assign representatives.
-                    </p>
-
-                </a>
-
-
-                <a class="action-card"
-                   href="{% url 'manage_user_roles' %}">
-
-                    <div class="action-icon">🛡️</div>
-
-                    <h3>Manage User Roles</h3>
-
-                    <p>
-                        Review user accounts and control their access levels.
-                    </p>
-
-                </a>
-
-
-                <a class="action-card"
-                   href="{% url 'manage_member_records' %}">
-
-                    <div class="action-icon">📋</div>
-
-                    <h3>Manage Member Records</h3>
-
-                    <p>
-                        Edit, review and manage registered member information.
-                    </p>
-
-                </a>
-
-
-                <a class="action-card"
-                   href="{% url 'shepherding_management' %}">
-
-                    <div class="action-icon">🤝</div>
-
-                    <h3>Shepherding Groups</h3>
-
-                    <p>
-                        Manage shepherding groups and assign junior students.
-                    </p>
-
-                </a>
-
-
-            {% elif role == 'zone_rep' %}
-
-
-                <a class="action-card"
-                   href="{% url 'transfer_requests' %}">
-
-                    <div class="action-icon">🔄</div>
-
-                    <h3>Change Location</h3>
-
-                    <p>
-                        View the transfer requests available to your zone.
-                    </p>
-
-                </a>
-
-
-            {% elif role == 'shepherd' %}
-
-
-                <a class="action-card"
-                   href="{% url 'shepherd_dashboard' %}">
-
-                    <div class="action-icon">🤝</div>
-
-                    <h3>My Shepherding Group</h3>
-
-                    <p>
-                        View the students assigned to your care.
-                    </p>
-
-                </a>
-
-
-            {% endif %}
-
-        </div>
-
-    </section>
-
-
-    <!-- CHIEF SHEPHERD ZONE OVERVIEW -->
-
-    {% if role == 'chief_shepherd' %}
-
-        <section class="section">
-
-            <div class="section-heading">
-
-                <h2>Zone Overview</h2>
-
-            </div>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Zone</th>
-                            <th>Representative</th>
-                            <th>Members</th>
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        {% for item in zone_data %}
-
-                            <tr>
-
-                                <td>{{ item.zone.name }}</td>
-
-                                <td>
-
-                                    {% if item.zone.representative %}
-
-                                        {{ item.zone.representative.username }}
-
-                                    {% else %}
-
-                                        Not assigned
-
-                                    {% endif %}
-
-                                </td>
-
-                                <td>{{ item.member_count }}</td>
-
-                            </tr>
-
-                        {% empty %}
-
-                            <tr>
-
-                                <td colspan="3" class="empty">
-
-                                    No zones have been created yet.
-
-                                </td>
-
-                            </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
         </section>
 
 
-        <!-- MEMBERSHIP CHART -->
-
-        <section class="section">
-
-            <div class="section-heading">
-
-                <h2>Membership by Zone</h2>
-
-            </div>
-
-
-            <div class="chart-card">
-
-                <div class="chart-container">
-
-                    <canvas id="zoneChart"></canvas>
-
-                </div>
-
-                <p id="chartEmpty" class="empty" hidden>
-                    Create zones to see the membership chart.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        {{ zone_labels|json_script:"zone-labels-data" }}
-
-        {{ zone_member_counts|json_script:"zone-counts-data" }}
-
-
-        <script>
-
-            const labels = JSON.parse(
-                document.getElementById('zone-labels-data').textContent
-            );
-
-            const counts = JSON.parse(
-                document.getElementById('zone-counts-data').textContent
-            );
-
-
-            if (labels.length > 0) {
-
-                new Chart(document.getElementById('zoneChart'), {
-
-                    type: 'bar',
-
-                    data: {
-
-                        labels: labels,
-
-                        datasets: [{
-
-                            label: 'Number of Members',
-
-                            data: counts,
-
-                            backgroundColor: '#172a88',
-
-                            borderRadius: 7
-
-                        }]
-
-                    },
-
-                    options: {
-
-                        responsive: true,
-
-                        maintainAspectRatio: false,
-
-                        scales: {
-
-                            y: {
-
-                                beginAtZero: true,
-
-                                ticks: {
-                                    precision: 0
-                                }
-
-                            }
-
-                        }
-
-                    }
-
-                });
-
-            } else {
-
-                document.getElementById('zoneChart').hidden = true;
-
-                document.getElementById('chartEmpty').hidden = false;
-
-            }
-
-        </script>
-
-
-    {% elif role == 'zone_rep' %}
-
-
-        <!-- ZONE REPRESENTATIVE VIEW -->
-
-        <section class="section">
-
-            <div class="section-heading">
-
-                <h2>Your Zone</h2>
-
-            </div>
-
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Zone</th>
-                            <th>Members</th>
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        {% for item in zone_data %}
-
-                            <tr>
-
-                                <td>{{ item.zone.name }}</td>
-
-                                <td>{{ item.member_count }}</td>
-
-                            </tr>
-
-                        {% empty %}
-
-                            <tr>
-
-                                <td colspan="2" class="empty">
-
-                                    No zone has been assigned to your account yet.
-                                    Please contact the Chief Shepherd.
-
-                                </td>
-
-                            </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-    {% elif role == 'shepherd' %}
-
-
-        <!-- SHEPHERD VIEW -->
-
-        <section class="welcome">
-
-            <h2>Welcome, Shepherd</h2>
-
-            <p>
-                Open My Shepherding Group to view your assigned students
-                and their available member information.
-            </p>
-
-        </section>
-
+    <!-- SCOUT VIEW -->
 
     {% else %}
 
+        <section class="section">
 
-        <!-- SCOUT VIEW -->
+            <div class="section-heading">
+                <h2>Scout Workspace</h2>
+            </div>
 
-        <section class="welcome">
+            <div class="action-card">
 
-            <h2>Scout Workspace</h2>
+                <div class="action-icon">📝</div>
 
-            <p>
-                Register members you discover and keep track of the
-                records you have submitted.
-            </p>
+                <h3>Member Registration</h3>
+
+                <p>
+                    Use the Register a Member button above to add
+                    newly discovered members to the APOSA inventory.
+                </p>
+
+            </div>
 
         </section>
-
 
     {% endif %}
 
 
-    <footer>
+    <!-- FOOTER -->
 
+    <footer>
         &copy; {% now "Y" %} APOSA — Arise and Build.
         Member Management System.
-
     </footer>
 
 </main>
