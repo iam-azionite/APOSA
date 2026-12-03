@@ -37,6 +37,10 @@ DEBUG = True
 CSRF_TRUSTED_ORIGINS = [
     'https://aposa.onrender.com',
 ]
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
 # Application definition
 
 INSTALLED_APPS = [
